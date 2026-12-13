@@ -1,0 +1,412 @@
+{
+  "info": {
+    "name": "Menuka API",
+    "description": "Coleção Postman com todos os endpoints da API Menuka. Use as variáveis de ambiente `base_url`, `restaurant_host`, `authToken` e `adminAuthToken`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "restaurant_host",
+      "value": "restaurant1.localhost"
+    },
+    {
+      "key": "authToken",
+      "value": ""
+    },
+    {
+      "key": "adminAuthToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Account (User)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"{{phone}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/account",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "account"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const cookie = pm.response.headers.get('Set-Cookie');",
+              "if (cookie) { const m = cookie.match(/authToken=([^;]+)/); if (m) pm.environment.set('authToken', m[1]); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"{{phone}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const cookie = pm.response.headers.get('Set-Cookie');",
+              "if (cookie) { const m = cookie.match(/authToken=([^;]+)/); if (m) pm.environment.set('authToken', m[1]); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Menu",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/menu",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "menu"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Create Order (User)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          },
+          {
+            "key": "Cookie",
+            "value": "authToken={{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"productId\": 3,\n      \"quantity\": 1\n    }\n  ],\n  \"notes\": \"Sem cebola\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/order",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/admin/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const cookie = pm.response.headers.get('Set-Cookie');",
+              "if (cookie) { const m = cookie.match(/authToken=([^;]+)/); if (m) pm.environment.set('adminAuthToken', m[1]); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Orders (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          },
+          {
+            "key": "Cookie",
+            "value": "authToken={{adminAuthToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/admin/order",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "order"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Patch Order Status (Admin)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          },
+          {
+            "key": "Cookie",
+            "value": "authToken={{adminAuthToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"newStatus\": \"PREPARING\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/admin/order/status/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "order",
+            "status",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Patch Product Availability (Admin)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          },
+          {
+            "key": "Cookie",
+            "value": "authToken={{adminAuthToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isAvailable\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/admin/product/availability/1/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "product",
+            "availability",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Product (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          },
+          {
+            "key": "Cookie",
+            "value": "authToken={{adminAuthToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Hambúrguer\",\n  \"description\": \"Delicioso hambúrguer artesanal\",\n  \"price\": 29.9,\n  \"availableDays\": [\n    \"monday\",\n    \"tuesday\"\n  ],\n  \"filePath\": \"/images/hamburger.jpg\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/admin/product",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "product"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Product (Admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          },
+          {
+            "key": "Cookie",
+            "value": "authToken={{adminAuthToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/admin/product/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "product",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Upload URL (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Host",
+            "value": "{{restaurant_host}}"
+          },
+          {
+            "key": "Cookie",
+            "value": "authToken={{adminAuthToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fileName\": \"hamburger.jpg\",\n  \"contentType\": \"image/jpeg\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/admin/product/get-upload-url",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "product",
+            "get-upload-url"
+          ]
+        }
+      }
+    }
+  ]
+}
